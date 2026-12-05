@@ -4,6 +4,7 @@ date: 2025-08-28 12:00:00 +0800
 categories: [硬件安全, 固件安全]
 tags: [STM32, IoT CTF, 固件分析]
 description: 以 STM32F103 固件为例，通过 GPIO、UART、USB 与 SWD 完成多项挑战。
+media_subpath: /assets/img/posts/thu-stm32-iot-ctf/
 ---
 
 ## 前言
@@ -22,7 +23,7 @@ description: 以 STM32F103 固件为例，通过 GPIO、UART、USB 与 SWD 完�
 
 ### 启动逻辑
 
-![](/assets/img/posts/thu-stm32-iot-ctf/1.png){: .normal }
+![](1.png){: .normal }
 
 根据芯片手册和固件逻辑，可以得到以下信息：
 
@@ -33,7 +34,7 @@ description: 以 STM32F103 固件为例，通过 GPIO、UART、USB 与 SWD 完�
 
 STM32F103C6T6A 型号中各字段的含义如下。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/2.png){: .normal }
+![](2.png){: .normal }
 
 ## GPIO：读取摩斯电码
 
@@ -45,7 +46,7 @@ STM32F103C6T6A 型号中各字段的含义如下。
 
 完成供电、TX、RX 和 GND 接线后，打开串口工具即可接收固件输出。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/3.png){: .normal }
+![](3.png){: .normal }
 
 ## USB：分析复合设备
 
@@ -69,7 +70,7 @@ void start_usb() {
 
 USB 接口中还隐藏了另一个 flag。可以从 USB 设备信息、描述符和相关字符串入手分析。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/4.png){: .normal }
+![](4.png){: .normal }
 
 ## SWD：动态调试固件
 
@@ -92,15 +93,15 @@ void start_swd() {
 
 ### 定位目标函数
 
-![](/assets/img/posts/thu-stm32-iot-ctf/5.png){: .normal }
+![](5.png){: .normal }
 
 固件函数较多，直接查找目标函数比较困难。伪代码中存在较有辨识度的立即数 `1000`，可以将其转换为十六进制并在 IDA 中搜索交叉引用，从而定位 `start_swd`。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/6.png){: .normal }
+![](6.png){: .normal }
 
 定位后即可查看对应的 Thumb 汇编代码。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/7.png){: .normal }
+![](7.png){: .normal }
 
 ### 查找栈上数组
 
@@ -112,7 +113,7 @@ SDIV R0, R5, R3
 
 结合前后指令可知，`R3` 保存立即数 `1000`，该计算对应 `delay((int)a % 1000)`。因此可以推断 `R5` 保存数组 `a` 的起始地址，并在调试器中跟随该地址读取 `FLAG_SWD2`。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/8.png){: .normal }
+![](8.png){: .normal }
 
 ### 绕过条件判断
 
@@ -123,9 +124,9 @@ SDIV R0, R5, R3
 
 关键比较位置如下。
 
-![](/assets/img/posts/thu-stm32-iot-ctf/9.png){: .normal }
+![](9.png){: .normal }
 
-![](/assets/img/posts/thu-stm32-iot-ctf/10.png){: .normal }
+![](10.png){: .normal }
 
 第二种方法可以在 `0x0800069C` 设置断点，程序暂停后将 `R2` 修改为与 `R3` 相同的值，再继续执行，即可通过串口收到 flag。
 

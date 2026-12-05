@@ -5,8 +5,9 @@ pin: true
 categories: [工具]
 tags: [工具]
 description: 收录计算机相关专业常用工具，方便有需要的读者了解、下载和使用。
+media_subpath: /assets/img/posts/tools-download/
 image:
-  path: /assets/img/posts/tools-download/0.png
+  path: /0.jpg
 ---
 
 > 这篇文章把我常用的一些工具整理到一起，方便后续查找、下载和使用。<br>
@@ -15,7 +16,7 @@ image:
 
 ## 正点原子串口调试助手
 
-![](/assets/img/posts/tools-download/1.png){: .normal }
+![](1.png){: .normal }
 
 - 点击下载：[正点原子串口调试助手.zip](/assets/files/tools-download/正点原子串口调试助手.zip)
 - SHA-256：`58ceda0d85fd4d12a5e0fe2f7e481aeacda9888d954c59c165e8a0107c89d44a`
@@ -28,7 +29,7 @@ image:
 
 ## Zadig
 
-![](/assets/img/posts/tools-download/2.png){: .normal }
+![](2.png){: .normal }
 
 - 点击下载：[zadig-2.9.zip](/assets/files/tools-download/zadig-2.9.zip)
 - SHA-256：`c3f478fbc251c49331aba5a28af24580b19e6e8f540ef4ee0fa1d5f95391c27a`

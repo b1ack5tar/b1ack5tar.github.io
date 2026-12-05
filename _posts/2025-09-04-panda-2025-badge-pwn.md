@@ -4,6 +4,7 @@ date: 2025-09-04 12:00:00 +0800
 categories: [网络安全, Pwn]
 tags: [STM32, IoT CTF, 栈溢出, 固件分析]
 description: 利用 STM32 固件中的栈溢出漏洞跳转后门，并通过 SRAM Shellcode 读取 RDP 保护下的 Flash 数据。
+media_subpath: /assets/img/posts/panda-2025-badge-pwn/
 ---
 
 ## 题目简介
@@ -39,17 +40,17 @@ description: 利用 STM32 固件中的栈溢出漏洞跳转后门，并通过 SR
 
 从 `main` 函数进入 `vul` 函数。
 
-![](/assets/img/posts/panda-2025-badge-pwn/1.png){: .normal }
+![](1.png){: .normal }
 
 反编译结果显示，程序会将输入的 300 字节数据复制到容量不足的栈空间中，导致栈溢出。
 
-![](/assets/img/posts/panda-2025-badge-pwn/2.png){: .normal }
+![](2.png){: .normal }
 
 利用目标是覆盖函数返回地址，使程序跳转到点亮 PB1 的后门函数。
 
-![](/assets/img/posts/panda-2025-badge-pwn/3.png){: .normal }
+![](3.png){: .normal }
 
-![](/assets/img/posts/panda-2025-badge-pwn/4.png){: .normal }
+![](4.png){: .normal }
 
 后门函数的实际入口地址为 `0x0800552C`。由于 Cortex-M 只执行 Thumb 指令，写入 PC 的目标地址最低位必须为 `1`，因此 payload 中应使用 `0x0800552D = 0x0800552C | 1`：
 
@@ -71,11 +72,11 @@ ret
 
 但该固件运行于 Cortex-M，不能直接套用 x86 的栈帧结构。观察 `vul` 的汇编代码可以发现，函数没有建立传统的 `rbp` 栈帧，而是通过 `push` 保存通用寄存器和  lr 寄存器。
 
-![](/assets/img/posts/panda-2025-badge-pwn/5.png){: .normal }
+![](5.png){: .normal }
 
 结合调用位置继续分析，可以确认反编译器显示的部分变量实际与调用者准备的栈空间有关。
 
-![](/assets/img/posts/panda-2025-badge-pwn/6.png){: .normal }
+![](6.png){: .normal }
 
 函数返回时，保存的寄存器依次恢复，原 `lr` 对应的数据最终被弹入 `pc`。因此只需确定输入缓冲区到该保存值之间的偏移，就能控制程序执行流。
 
@@ -83,11 +84,11 @@ ret
 
 如果串口工具以字符串形式发送 `VUL`，实际数据可能为 `VUL\r\n`，即 5 字节，不利于后续数据按 4 字节对齐。可以改用十六进制发送：
 
-![](/assets/img/posts/panda-2025-badge-pwn/7.png){: .normal }
+![](7.png){: .normal }
 
 根据汇编中的寄存器保存顺序和动态调试结果，需要先覆盖保存的 `r1` 至 `r5`，再将保存的返回地址覆盖为 `0x0800552D`，最后将输入补足至程序要求的 300 字节。
 
-![](/assets/img/posts/panda-2025-badge-pwn/8.png){: .normal }
+![](8.png){: .normal }
 
 payload 执行后，程序跳转至后门函数并点亮 PB1。
 
@@ -104,7 +105,7 @@ payload 执行后，程序跳转至后门函数并点亮 PB1。
 
 ### 确定地址与参数
 
-![](/assets/img/posts/panda-2025-badge-pwn/9.png){: .normal }
+![](9.png){: .normal }
 
 调试结果显示，保存的返回地址位于 `0x2000088C`，因此可以从相邻的 `0x20000890` 开始存放 Shellcode。跳转地址同样需要设置 Thumb 位，所以 payload 中使用 `0x20000891`。
 
@@ -117,13 +118,13 @@ payload 执行后，程序跳转至后门函数并点亮 PB1。
 | `r2` | `0x100` | 复制长度 |
 | `r3` | `0x08000243` | `memcpy` 的 Thumb 入口地址 |
 
-![](/assets/img/posts/panda-2025-badge-pwn/10.png){: .normal }
+![](10.png){: .normal }
 
 Shellcode 的主要逻辑是加载上述参数，通过 `blx r3` 调用 `memcpy`，随后进入原地循环，便于查看 SRAM 中的复制结果。
 
-![](/assets/img/posts/panda-2025-badge-pwn/11.png){: .normal }
+![](11.png){: .normal }
 
-![](/assets/img/posts/panda-2025-badge-pwn/12.png){: .normal }
+![](12.png){: .normal }
 
 ### 完成利用
 
@@ -131,7 +132,7 @@ payload 先覆盖保存的通用寄存器，再将返回地址设置为 `0x20000
 
 执行后，可以在 `0x20001000` 处看到从 Flash 复制到 SRAM 的 flag。
 
-![](/assets/img/posts/panda-2025-badge-pwn/13.png){: .normal }
+![](13.png){: .normal }
 
 按照同样的方法扩大读取范围，理论上也可以分段提取更多受保护的固件内容。
 

@@ -4,6 +4,7 @@ date: 2025-09-27 12:00:00 +0800
 categories: [网络安全, Pwn]
 tags: [MoeCTF, Pwn, 栈溢出]
 description: 通过绕过伪 Canary 并预测基于时间种子的随机值，实现栈溢出利用。
+media_subpath: /assets/img/posts/moectf-2025-pwn-boom/
 ---
 
 ## 题目简介
@@ -26,17 +27,17 @@ description: 通过绕过伪 Canary 并预测基于时间种子的随机值，�
 
 ### boom
 
-![](/assets/img/posts/moectf-2025-pwn-boom/1.png){: .normal }
+![](1.png){: .normal }
 
 ### boom_revenge
 
-![](/assets/img/posts/moectf-2025-pwn-boom/2.png){: .normal }
+![](2.png){: .normal }
 
 两个程序都包含可直接利用的 `shell` 函数：
 
-![](/assets/img/posts/moectf-2025-pwn-boom/3.png){: .normal }
+![](3.png){: .normal }
 
-![](/assets/img/posts/moectf-2025-pwn-boom/4.png){: .normal }
+![](4.png){: .normal }
 
 两个程序的整体结构基本相同，主要区别在于 `v5`、`v6` 和 Canary 的校验逻辑。
 
@@ -65,7 +66,7 @@ p.sendlineafter(b"Enter your message: ", payload)
 p.interactive()
 ```
 
-![](/assets/img/posts/moectf-2025-pwn-boom/5.png){: .normal }
+![](5.png){: .normal }
 
 这一解法不依赖时间种子，因此在本地和远程环境中都比较稳定。
 
@@ -130,7 +131,7 @@ p.sendlineafter(b"Enter your message: ", payload)
 p.interactive()
 ```
 
-![](/assets/img/posts/moectf-2025-pwn-boom/6.png){: .normal }
+![](6.png){: .normal }
 
 > 远程环境中存在网络和程序执行延迟，攻击端获取的时间可能与服务器使用的时间相差数秒。本次测试中，使用 `current_time = int(time.time()) - 2` 可以稳定成功；实际偏移量需根据远程环境进行微调。
 {: .prompt-warning }
