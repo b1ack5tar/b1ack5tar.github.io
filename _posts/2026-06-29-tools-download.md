@@ -18,7 +18,7 @@ image:
 
 ![](1.png){: .normal }
 
-- 点击下载：[正点原子串口调试助手.zip](/assets/files/tools-download/正点原子串口调试助手.zip)
+- 点击下载：[atk-xcom-v3.2.zip](https://github.com/b1ack5tar/b1ack5tar.github.io/releases/download/tools/atk-xcom-v3.2.zip)
 - SHA-256：`58ceda0d85fd4d12a5e0fe2f7e481aeacda9888d954c59c165e8a0107c89d44a`
 
 这是一个常见的 Windows 串口调试工具，适合在设备已经枚举成 `COM` 口后，用来查看串口输出、发送测试命令，或者直接收发十六进制数据。
@@ -31,7 +31,7 @@ image:
 
 ![](2.png){: .normal }
 
-- 点击下载：[zadig-2.9.zip](/assets/files/tools-download/zadig-2.9.zip)
+- 点击下载：[zadig-2.9.zip](https://github.com/b1ack5tar/b1ack5tar.github.io/releases/download/tools/zadig-2.9.zip)
 - SHA-256：`c3f478fbc251c49331aba5a28af24580b19e6e8f540ef4ee0fa1d5f95391c27a`
 
 Zadig 用来给 USB 设备安装或替换 `WinUSB`、`libusb-win32`、`libusbK` 等驱动，常见于 `pyusb`、`libusb`、OpenOCD 或其他需要直接访问 USB 设备的场景。

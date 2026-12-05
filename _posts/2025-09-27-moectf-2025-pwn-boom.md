@@ -13,7 +13,7 @@ media_subpath: /assets/img/posts/moectf-2025-pwn-boom/
 
 **题目附件**
 
-- [点击下载题目](/assets/files/moectf-2025-pwn-boom/pwn.zip)
+- [点击下载题目](https://github.com/b1ack5tar/b1ack5tar.github.io/releases/download/attachments/moectf-2025-pwn-boom.zip)
 - SHA-256：`537a7c6aa591b10866a1ff6143d2d4ab4581c125814304381290c57bd038af3e`
 
 > 你可以轻易爆破我们的系统，但是一个不可泄露的"canary"你又该如何应对？<br>
