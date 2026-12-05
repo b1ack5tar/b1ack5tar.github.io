@@ -15,7 +15,7 @@ media_subpath: /assets/img/posts/formatworld/
 
 - 攻击机：Kali（IP：`192.168.208.135`）。我的是 `kali-2021.3` 版本的，有点老，但不影响使用。
 - 靶机：FormatWorld（IP：`192.168.208.138`）。
-- 靶机下载：[百度网盘](https://pan.baidu.com/s/1kmJzBJLXD4Kd9BAuQVSIFQ)（提取码：`wjvs`）
+- 靶机下载：[formatworld.rar](https://github.com/b1ack5tar/b1ack5tar.github.io/releases/download/attachments/formatworld.rar)
 
 ## 获取flag1
 
